@@ -1,1 +1,2 @@
-const CACHE='carestudy-v1';const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+self.addEventListener('install',event=>{event.waitUntil(caches.open('carestudy-v1').then(cache=>cache.addAll(['./','./index.html','./assets/css/style.css','./assets/js/main.js'])))});
+self.addEventListener('fetch',event=>{event.respondWith(caches.match(event.request).then(response=>response||fetch(event.request))) });
